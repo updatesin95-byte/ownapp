@@ -35,13 +35,14 @@ export async function mobileReply(q, log, history, signal, update) {
     const ai = await loading;
     signal.throwIfAborted();
     update("Thinking…");
+    const needsLog = /\b(my|today|goal[s]?|score|logged|left|remaining|progress|workout|nutrition|steps|protein|calories|summary|day)\b/i.test(q);
     await ai.createChatCompletion({
       messages: [
         {
           role: "system",
           content:
-            "Give short helpful answers. Only use this fitness log if relevant. You cannot change entries or browse the web. " +
-            log.slice(0, 850),
+            "Give short helpful answers. You cannot change entries or browse the web." +
+            (needsLog ? "\nFitness log: " + log.slice(0, 850) : ""),
         },
         ...history.slice(-2).flatMap((t) => [
           { role: "user", content: t.q.slice(0, 240) },
@@ -49,7 +50,7 @@ export async function mobileReply(q, log, history, signal, update) {
         ]),
         { role: "user", content: q },
       ],
-      max_tokens: 180,
+      max_tokens: /\b(in digits|only the number|one digit)\b/i.test(q) ? 16 : 180,
       temperature: 0.35,
       stream: true,
       abortSignal: signal,
