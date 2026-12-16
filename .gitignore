@@ -1,0 +1,17 @@
+﻿node_modules
+dist
+.env*
+!.env.example
+*.log
+desktop.png
+mobile.png
+check.png
+hybrid*.png
+models/
+android/build/
+*.apk
+*.idsig
+*.zip
+sky*.png
+chat-check.png
+pages-test/

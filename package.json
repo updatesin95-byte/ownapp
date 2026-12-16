@@ -1,0 +1,45 @@
+{
+  "name": "akhil-os",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "node score.test.mjs && node intake.test.mjs && node test.mjs && node hybrid-test.mjs && node verify.mjs && node controls.mjs && node wallpaper.test.mjs && node coach.test.mjs",
+    "dev": "vite",
+    "build:pages": "tsc --noEmit && vite build --mode pages --base=/ownapp/",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "lint": "biome lint main.tsx Hybrid.tsx Organize.tsx data.ts Mountain.tsx landscape.ts Progress.tsx"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "dependencies": {
+    "@fontsource-variable/inter": "^5.3.2",
+    "@fontsource-variable/manrope": "^5.3.2",
+    "@supabase/supabase-js": "^2.120.1",
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@wllama/wllama": "^4.0.0",
+    "lucide-react": "^1.92.0",
+    "node-llama-cpp": "^3.22.4",
+    "onnxruntime-web": "^1.20.1",
+    "playwright": "^1.66.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.4"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.3.10",
+    "prettier": "^3.10.3"
+  },
+  "overrides": {
+    "cmake-js": {
+      "tar": "8.1.9"
+    }
+  }
+}
